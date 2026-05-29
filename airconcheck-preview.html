@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AirconCheck.sg | Check Aircon Problems Before You Pay</title>
+    <meta
+      name="description"
+      content="Singapore aircon symptom checker with likely causes, fair price ranges, gas top-up red flags, and quote request options."
+    />
+    <style>
+:root {
+  color-scheme: light;
+  --ink: #17211e;
+  --muted: #63736d;
+  --line: #dce7e2;
+  --paper: #f7faf8;
+  --panel: #ffffff;
+  --green: #0f766e;
+  --green-dark: #115e59;
+  --green-soft: #e5f4ee;
+  --amber: #b45309;
+  --red: #b91c1c;
+  --blue: #2563eb;
+  --shadow: 0 18px 42px rgba(23, 33, 30, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+}
+
+.topbar {
+  align-items: center;
+  background: rgba(247, 250, 248, 0.93);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 14px clamp(18px, 4vw, 54px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  align-items: center;
+  display: inline-flex;
+  font-weight: 850;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  align-items: center;
+  background: var(--green);
+  border-radius: 8px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 13px;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.nav {
+  align-items: center;
+  display: flex;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 720;
+}
+
+.nav a {
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav .nav-cta {
+  background: var(--green);
+  border-radius: 8px;
+  color: #fff;
+  padding: 9px 12px;
+}
+
+.hero {
+  display: grid;
+  gap: clamp(28px, 5vw, 60px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+  margin: 0 auto;
+  max-width: 1180px;
+  min-height: calc(100vh - 63px);
+  padding: clamp(34px, 7vw, 78px) clamp(18px, 4vw, 54px) 44px;
+}
+
+.hero-copy {
+  align-self: center;
+}
+
+.eyebrow {
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 0;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  letter-spacing: 0;
+  line-height: 1.03;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: clamp(26px, 4vw, 42px);
+  letter-spacing: 0;
+  line-height: 1.12;
+  margin-bottom: 14px;
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 19px;
+  max-width: 590px;
+}
+
+.trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.trust-strip span {
+  background: var(--green-soft);
+  border: 1px solid #c7e5d8;
+  border-radius: 999px;
+  color: var(--green-dark);
+  font-size: 14px;
+  font-weight: 760;
+  padding: 9px 12px;
+}
+
+.checker-panel,
+.card,
+.quote-form,
+.article-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.checker-panel {
+  align-self: center;
+  box-shadow: var(--shadow);
+  min-height: 540px;
+  padding: clamp(18px, 4vw, 30px);
+}
+
+.panel-head {
+  align-items: start;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.step-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 850;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.ghost-btn {
+  background: #f0f5f2;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 760;
+  padding: 10px 12px;
+}
+
+.progress {
+  background: #edf3f0;
+  border-radius: 999px;
+  height: 8px;
+  margin: 8px 0 22px;
+  overflow: hidden;
+}
+
+.progress span {
+  background: var(--green);
+  display: block;
+  height: 100%;
+  transition: width 180ms ease;
+  width: 0%;
+}
+
+.question-area,
+.result-area {
+  display: grid;
+  gap: 12px;
+}
+
+.option-btn {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-weight: 720;
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 16px;
+  text-align: left;
+  width: 100%;
+}
+
+.option-btn:hover {
+  border-color: var(--green);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.12);
+}
+
+.option-btn span {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.back-btn {
+  background: transparent;
+  border: 0;
+  color: var(--green-dark);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 850;
+  margin-top: 10px;
+  padding: 8px 0;
+  width: fit-content;
+}
+
+.result-card {
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--green);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.result-card.warning {
+  border-left-color: var(--amber);
+}
+
+.result-card.danger {
+  border-left-color: var(--red);
+}
+
+.result-card ul,
+.article ul,
+.article ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.result-card li + li,
+.article li + li {
+  margin-top: 6px;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.button,
+.primary-btn,
+.secondary-btn,
+.quote-form button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 850;
+  justify-content: center;
+  padding: 13px 16px;
+  text-decoration: none;
+}
+
+.button,
+.primary-btn,
+.quote-form button {
+  background: var(--green);
+  color: #fff;
+}
+
+.secondary-btn {
+  background: #e7f0ff;
+  color: var(--blue);
+}
+
+.band,
+.content-grid,
+.quote-band,
+.article-layout,
+.page-hero {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 54px clamp(18px, 4vw, 54px);
+}
+
+.section-head {
+  margin-bottom: 22px;
+  max-width: 760px;
+}
+
+.price-grid,
+.link-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card,
+.article-card {
+  padding: 18px;
+}
+
+.price {
+  color: var(--green-dark);
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.card p,
+.article-card p,
+.quote-band p,
+footer p,
+.article .note {
+  color: var(--muted);
+}
+
+.flag-list {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quote-band {
+  align-items: start;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(360px, 1fr);
+}
+
+.quote-form {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.quote-form label {
+  color: var(--muted);
+  display: grid;
+  font-size: 13px;
+  font-weight: 850;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.quote-form input,
+.quote-form select,
+.quote-form textarea {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  padding: 12px;
+  text-transform: none;
+  width: 100%;
+}
+
+.quote-form textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.article-layout {
+  display: grid;
+  gap: 34px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.article {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.article h2 {
+  font-size: 30px;
+  margin-top: 30px;
+}
+
+.article h2:first-child {
+  margin-top: 0;
+}
+
+.article h3 {
+  margin-top: 22px;
+}
+
+.sidebox {
+  align-self: start;
+  background: var(--green-soft);
+  border: 1px solid #c7e5d8;
+  border-radius: 8px;
+  padding: 18px;
+  position: sticky;
+  top: 84px;
+}
+
+.sidebox a {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.page-hero {
+  padding-bottom: 22px;
+}
+
+.page-hero h1 {
+  max-width: 900px;
+}
+
+.table {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  padding: 12px;
+}
+
+.row:nth-child(odd) {
+  background: #f4f8f6;
+}
+
+.row.header {
+  background: var(--green);
+  color: #fff;
+  font-weight: 850;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px clamp(18px, 4vw, 54px);
+}
+
+footer p {
+  margin: 0 auto;
+  max-width: 1180px;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav {
+    gap: 12px;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .hero,
+  .quote-band,
+  .article-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .checker-panel {
+    min-height: 0;
+  }
+
+  .price-grid,
+  .link-grid,
+  .flag-list {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebox {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .panel-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ghost-btn {
+    width: fit-content;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">AC</span><span>AirconCheck.sg</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#checker">Checker</a>
+        <a href="#prices/aircon-servicing-price.html">Prices</a>
+        <a href="#guides/gas-top-up-needed-or-not.html">Gas top-up</a>
+        <a class="nav-cta" href="#quote">Get quotes</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="checker">
+        <div class="hero-copy">
+          <p class="eyebrow">Singapore aircon second opinion</p>
+          <h1>Check what may be wrong before you pay for aircon repair.</h1>
+          <p class="lead">
+            Get likely causes, fair Singapore price ranges, and questions to ask your technician before
+            agreeing to gas top-up, chemical wash, overhaul, or replacement.
+          </p>
+          <div class="trust-strip" aria-label="Key checks">
+            <span>Likely causes</span>
+            <span>Fair prices</span>
+            <span>Upsell red flags</span>
+          </div>
+        </div>
+
+        <section class="checker-panel" aria-labelledby="checker-title">
+          <div class="panel-head">
+            <div>
+              <p class="step-label" id="stepLabel">Step 1 of 5</p>
+              <h2 id="checker-title">What problem are you having?</h2>
+            </div>
+            <button class="ghost-btn" id="resetBtn" type="button">Reset</button>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+          <div id="questionArea" class="question-area"></div>
+          <div id="resultArea" class="result-area" hidden></div>
+        </section>
+      </section>
+
+      <section class="band">
+        <div class="section-head">
+          <p class="eyebrow">Start here</p>
+          <h2>Common aircon problems</h2>
+        </div>
+        <div class="link-grid">
+          <a class="article-card" href="#symptoms/aircon-not-cold.html">
+            <h3>Aircon not cold</h3>
+            <p>Weak cooling, warm air, outdoor unit issues, gas top-up questions.</p>
+          </a>
+          <a class="article-card" href="#symptoms/aircon-leaking-water.html">
+            <h3>Aircon leaking water</h3>
+            <p>Drain pipe, dirty fan coil, poor slope, icing, and when repair is needed.</p>
+          </a>
+          <a class="article-card" href="#guides/gas-top-up-needed-or-not.html">
+            <h3>Gas top-up needed?</h3>
+            <p>What to ask before agreeing, especially if gas has been topped up before.</p>
+          </a>
+          <a class="article-card" href="#guides/chemical-wash-vs-overhaul.html">
+            <h3>Chemical wash or overhaul?</h3>
+            <p>Understand the difference, fair price range, and upsell signs.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="section-head">
+          <p class="eyebrow">Price guide</p>
+          <h2>Typical Singapore cost ranges</h2>
+        </div>
+        <div class="price-grid">
+          <article class="card">
+            <h3>General servicing</h3>
+            <p class="price">S$25-S$80 / unit</p>
+            <p>Compare scope, not just headline price.</p>
+          </article>
+          <article class="card">
+            <h3>Chemical wash</h3>
+            <p class="price">S$80-S$180 / unit</p>
+            <p>Usually for dirty coils or airflow problems.</p>
+          </article>
+          <article class="card">
+            <h3>Chemical overhaul</h3>
+            <p class="price">S$150-S$350 / unit</p>
+            <p>More invasive. Ask exactly what is included.</p>
+          </article>
+          <article class="card">
+            <h3>Gas top-up</h3>
+            <p class="price">S$80-S$250</p>
+            <p>Ask for pressure reading and leak explanation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="section-head">
+          <p class="eyebrow">Before agreeing</p>
+          <h2>Red flags to slow down for</h2>
+        </div>
+        <div class="flag-list">
+          <article class="card">
+            <h3>Gas top-up without readings</h3>
+            <p>Ask the technician to show the pressure reading and explain why gas is low.</p>
+          </article>
+          <article class="card">
+            <h3>Immediate chemical overhaul</h3>
+            <p>Ask why normal servicing or chemical wash is not enough for the visible condition.</p>
+          </article>
+          <article class="card">
+            <h3>Very cheap headline price</h3>
+            <p>Confirm whether drain clearing and fan coil cleaning are included.</p>
+          </article>
+          <article class="card">
+            <h3>Replacement without testing</h3>
+            <p>For compressor or PCB claims, ask what tests were done and whether a smaller part failed.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="quote-band" id="quote">
+        <div>
+          <p class="eyebrow">Trial lead form</p>
+          <h2>Get 2 quotes or check if your quote is reasonable</h2>
+          <p>
+            Send the symptom, area, number of units, and any quote you already received. The live version
+            can route this to selected providers or a second-opinion workflow.
+          </p>
+        </div>
+        <form class="quote-form" data-demo-form>
+          <label>Name <input type="text" name="name" placeholder="Your name" /></label>
+          <label>WhatsApp <input type="tel" name="phone" placeholder="+65" /></label>
+          <label>Area <input type="text" name="area" placeholder="Tampines, Bishan, Jurong..." /></label>
+          <label>
+            Request type
+            <select name="request">
+              <option>Get 2 quotes</option>
+              <option>Check if my quote is reasonable</option>
+            </select>
+          </label>
+          <label>
+            Problem
+            <textarea name="problem" placeholder="Example: System 3, master bedroom not cold, technician quoted S$180 gas top-up."></textarea>
+          </label>
+          <button type="submit">Prepare request</button>
+          <p class="note" data-form-message></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        AirconCheck.sg provides general guidance only, not a confirmed diagnosis. Electrical and refrigerant
+        work should be handled by a qualified technician.
+      </p>
+    </footer>
+    <script>
+const questions = [
+  {
+    title: "What problem are you having?",
+    key: "problem",
+    options: [
+      ["not-cold", "Aircon not cold", "Weak or warm air"],
+      ["leaking", "Aircon leaking water", "Dripping from fan coil"],
+      ["blinking", "Blinking light / error", "Unit may shut down"],
+      ["noisy", "Noisy aircon", "Rattling, buzzing, vibration"],
+    ],
+  },
+  {
+    title: "Is air blowing from the indoor unit?",
+    key: "airflow",
+    options: [
+      ["normal", "Yes, airflow is normal", "But not cold enough"],
+      ["weak", "Yes, but airflow is weak", "Low wind from fan coil"],
+      ["none", "No air is blowing", "Unit on but no wind"],
+      ["unknown", "Not sure", "I cannot tell"],
+    ],
+  },
+  {
+    title: "Is the outdoor compressor running?",
+    key: "outdoor",
+    options: [
+      ["running", "Yes, it seems to run", "I can hear or see it"],
+      ["silent", "No, it seems silent", "Outdoor unit not active"],
+      ["starts-stops", "It starts then stops", "Runs briefly"],
+      ["unknown", "I cannot check", "No access / unsure"],
+    ],
+  },
+  {
+    title: "How many rooms are affected?",
+    key: "scope",
+    options: [
+      ["one", "One room only", "Other units are fine"],
+      ["some", "A few rooms", "Not the whole system"],
+      ["all", "All rooms", "Whole system weak"],
+      ["unknown", "Not sure", "Need to check"],
+    ],
+  },
+  {
+    title: "Has gas top-up been recommended or done recently?",
+    key: "gas",
+    options: [
+      ["no", "No", "Not mentioned"],
+      ["recommended", "Recommended now", "Technician says it is needed"],
+      ["once", "Done once recently", "Within the last year"],
+      ["repeated", "Done more than once", "Keeps happening"],
+    ],
+  },
+];
+
+const state = {
+  index: 0,
+  answers: {},
+};
+
+const questionArea = document.querySelector("#questionArea");
+const resultArea = document.querySelector("#resultArea");
+const checkerTitle = document.querySelector("#checker-title");
+const stepLabel = document.querySelector("#stepLabel");
+const progressBar = document.querySelector("#progressBar");
+const resetBtn = document.querySelector("#resetBtn");
+
+function renderQuestion() {
+  const question = questions[state.index];
+  resultArea.hidden = true;
+  questionArea.hidden = false;
+  checkerTitle.textContent = question.title;
+  stepLabel.textContent = `Step ${state.index + 1} of ${questions.length}`;
+  progressBar.style.width = `${(state.index / questions.length) * 100}%`;
+  questionArea.innerHTML = "";
+
+  question.options.forEach(([value, label, hint]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "option-btn";
+    button.innerHTML = `<strong>${label}</strong><span>${hint}</span>`;
+    button.addEventListener("click", () => {
+      state.answers[question.key] = value;
+      if (state.index === questions.length - 1) {
+        renderResult();
+      } else {
+        state.index += 1;
+        renderQuestion();
+      }
+    });
+    questionArea.appendChild(button);
+  });
+
+  if (state.index > 0) {
+    const back = document.createElement("button");
+    back.type = "button";
+    back.className = "back-btn";
+    back.textContent = "Back";
+    back.addEventListener("click", () => {
+      state.index -= 1;
+      renderQuestion();
+    });
+    questionArea.appendChild(back);
+  }
+}
+
+function assess() {
+  const answers = state.answers;
+  const cards = [];
+
+  if (answers.problem === "leaking") {
+    cards.push({
+      tone: "",
+      title: "Most likely: drainage or dirty fan coil issue",
+      items: [
+        "Common causes are clogged drain pipe, dirty fan coil, poor drain slope, or icing.",
+        "A major replacement is not the first assumption unless parts are cracked or installation is poor.",
+        "Ask whether drain clearing is included before accepting extra charges.",
+      ],
+    });
+  } else if (answers.problem === "blinking") {
+    cards.push({
+      tone: "warning",
+      title: "Start with brand/error code diagnosis",
+      items: [
+        "Blinking lights often mean the unit has logged a fault.",
+        "Record the brand, model, blink pattern, and whether the unit shuts down.",
+        "Avoid approving expensive part replacement before the code is checked.",
+      ],
+    });
+  } else if (answers.problem === "noisy") {
+    cards.push({
+      tone: "",
+      title: "Likely: fan, vibration, or outdoor unit issue",
+      items: [
+        "Rattling can come from loose casing, blower imbalance, worn bearings, or compressor vibration.",
+        "Ask the technician to isolate whether the sound comes from the indoor fan coil or outdoor unit.",
+      ],
+    });
+  }
+
+  if (answers.airflow === "weak") {
+    cards.push({
+      tone: "",
+      title: "Likely cause: airflow restriction",
+      items: [
+        "Dirty filters, blower wheel, or evaporator coil can reduce cooling even if the system still works.",
+        "Safe first check: clean and dry the filters before retesting.",
+        "Ask why chemical wash is needed if general servicing has not been tried or inspected.",
+      ],
+    });
+  }
+
+  if (answers.outdoor === "silent" || answers.outdoor === "starts-stops" || answers.scope === "all") {
+    cards.push({
+      tone: "warning",
+      title: "Possible outdoor unit or electrical fault",
+      items: [
+        "If all rooms are weak or the outdoor unit does not run, ask for capacitor, fan motor, compressor, and power checks.",
+        "Do not accept compressor replacement without clear test results.",
+      ],
+    });
+  }
+
+  if (answers.gas === "recommended" || answers.gas === "once" || answers.gas === "repeated") {
+    cards.push({
+      tone: answers.gas === "repeated" ? "danger" : "warning",
+      title: "Gas top-up needs explanation",
+      items: [
+        "Ask for the pressure reading and refrigerant type.",
+        "If gas is low, ask where the gas went and whether a leak check was done.",
+        "Repeated gas top-ups within a year are a strong reason to ask for leak diagnosis.",
+      ],
+    });
+  }
+
+  if (cards.length === 0) {
+    cards.push({
+      tone: "",
+      title: "Likely first step: proper servicing and inspection",
+      items: [
+        "Your answers do not point to one obvious major fault.",
+        "Start with visible checks, proper servicing scope, and a clear quote before approving add-ons.",
+      ],
+    });
+  }
+
+  return cards;
+}
+
+function renderResult() {
+  questionArea.hidden = true;
+  resultArea.hidden = false;
+  checkerTitle.textContent = "Your aircon check result";
+  stepLabel.textContent = "Likely causes";
+  progressBar.style.width = "100%";
+
+  const cards = assess();
+  resultArea.innerHTML = cards
+    .map(
+      (card) => `
+        <article class="result-card ${card.tone}">
+          <h3>${card.title}</h3>
+          <ul>${card.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+        </article>
+      `,
+    )
+    .join("");
+
+  resultArea.insertAdjacentHTML(
+    "beforeend",
+    `
+      <article class="result-card">
+        <h3>Fair price reference</h3>
+        <ul>
+          <li>General servicing: about S$25-S$80 per indoor unit.</li>
+          <li>Chemical wash: about S$80-S$180 per indoor unit.</li>
+          <li>Chemical overhaul: about S$150-S$350 per indoor unit.</li>
+          <li>Gas top-up: about S$80-S$250 depending on refrigerant and scope.</li>
+        </ul>
+      </article>
+      <div class="cta-row">
+        <a class="primary-btn" href="#quote">Get 2 quotes</a>
+        <a class="secondary-btn" href="#quote">Check my quote</a>
+        <button class="secondary-btn" type="button" id="againBtn">Check another problem</button>
+      </div>
+    `,
+  );
+
+  document.querySelector("#againBtn").addEventListener("click", reset);
+}
+
+function reset() {
+  state.index = 0;
+  state.answers = {};
+  renderQuestion();
+}
+
+if (questionArea && resultArea && checkerTitle && stepLabel && progressBar && resetBtn) {
+  resetBtn.addEventListener("click", reset);
+  renderQuestion();
+}
+
+</script>
+    <script>
+document.querySelectorAll("[data-demo-form]").forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const message = form.querySelector("[data-form-message]");
+    if (message) {
+      message.textContent =
+        "Prototype saved locally. In the live version, this will send the request by email or WhatsApp routing.";
+    }
+  });
+});
+
+</script>
+  </body>
+</html>

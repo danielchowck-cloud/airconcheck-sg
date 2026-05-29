@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AirconCheck.sg | Check Aircon Problems Before You Pay</title>
+    <meta
+      name="description"
+      content="Singapore aircon symptom checker with likely causes, fair price ranges, gas top-up red flags, and quote request options."
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">AC</span><span>AirconCheck.sg</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#checker">Checker</a>
+        <a href="pages/prices/aircon-servicing-price.html">Prices</a>
+        <a href="pages/guides/gas-top-up-needed-or-not.html">Gas top-up</a>
+        <a class="nav-cta" href="#quote">Get quotes</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="checker">
+        <div class="hero-copy">
+          <p class="eyebrow">Singapore aircon second opinion</p>
+          <h1>Check what may be wrong before you pay for aircon repair.</h1>
+          <p class="lead">
+            Get likely causes, fair Singapore price ranges, and questions to ask your technician before
+            agreeing to gas top-up, chemical wash, overhaul, or replacement.
+          </p>
+          <div class="trust-strip" aria-label="Key checks">
+            <span>Likely causes</span>
+            <span>Fair prices</span>
+            <span>Upsell red flags</span>
+          </div>
+        </div>
+
+        <section class="checker-panel" aria-labelledby="checker-title">
+          <div class="panel-head">
+            <div>
+              <p class="step-label" id="stepLabel">Step 1 of 5</p>
+              <h2 id="checker-title">What problem are you having?</h2>
+            </div>
+            <button class="ghost-btn" id="resetBtn" type="button">Reset</button>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+          <div id="questionArea" class="question-area"></div>
+          <div id="resultArea" class="result-area" hidden></div>
+        </section>
+      </section>
+
+      <section class="band">
+        <div class="section-head">
+          <p class="eyebrow">Start here</p>
+          <h2>Common aircon problems</h2>
+        </div>
+        <div class="link-grid">
+          <a class="article-card" href="pages/symptoms/aircon-not-cold.html">
+            <h3>Aircon not cold</h3>
+            <p>Weak cooling, warm air, outdoor unit issues, gas top-up questions.</p>
+          </a>
+          <a class="article-card" href="pages/symptoms/aircon-leaking-water.html">
+            <h3>Aircon leaking water</h3>
+            <p>Drain pipe, dirty fan coil, poor slope, icing, and when repair is needed.</p>
+          </a>
+          <a class="article-card" href="pages/guides/gas-top-up-needed-or-not.html">
+            <h3>Gas top-up needed?</h3>
+            <p>What to ask before agreeing, especially if gas has been topped up before.</p>
+          </a>
+          <a class="article-card" href="pages/guides/chemical-wash-vs-overhaul.html">
+            <h3>Chemical wash or overhaul?</h3>
+            <p>Understand the difference, fair price range, and upsell signs.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="section-head">
+          <p class="eyebrow">Price guide</p>
+          <h2>Typical Singapore cost ranges</h2>
+        </div>
+        <div class="price-grid">
+          <article class="card">
+            <h3>General servicing</h3>
+            <p class="price">S$25-S$80 / unit</p>
+            <p>Compare scope, not just headline price.</p>
+          </article>
+          <article class="card">
+            <h3>Chemical wash</h3>
+            <p class="price">S$80-S$180 / unit</p>
+            <p>Usually for dirty coils or airflow problems.</p>
+          </article>
+          <article class="card">
+            <h3>Chemical overhaul</h3>
+            <p class="price">S$150-S$350 / unit</p>
+            <p>More invasive. Ask exactly what is included.</p>
+          </article>
+          <article class="card">
+            <h3>Gas top-up</h3>
+            <p class="price">S$80-S$250</p>
+            <p>Ask for pressure reading and leak explanation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="section-head">
+          <p class="eyebrow">Before agreeing</p>
+          <h2>Red flags to slow down for</h2>
+        </div>
+        <div class="flag-list">
+          <article class="card">
+            <h3>Gas top-up without readings</h3>
+            <p>Ask the technician to show the pressure reading and explain why gas is low.</p>
+          </article>
+          <article class="card">
+            <h3>Immediate chemical overhaul</h3>
+            <p>Ask why normal servicing or chemical wash is not enough for the visible condition.</p>
+          </article>
+          <article class="card">
+            <h3>Very cheap headline price</h3>
+            <p>Confirm whether drain clearing and fan coil cleaning are included.</p>
+          </article>
+          <article class="card">
+            <h3>Replacement without testing</h3>
+            <p>For compressor or PCB claims, ask what tests were done and whether a smaller part failed.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="quote-band" id="quote">
+        <div>
+          <p class="eyebrow">Trial lead form</p>
+          <h2>Get 2 quotes or check if your quote is reasonable</h2>
+          <p>
+            Send the symptom, area, number of units, and any quote you already received. For live quote
+            requests, we will share only necessary job details with selected independent providers.
+          </p>
+        </div>
+        <form class="quote-form" data-demo-form>
+          <label>Name <input type="text" name="name" placeholder="Your name" /></label>
+          <label>WhatsApp <input type="tel" name="phone" placeholder="+65" /></label>
+          <label>Area <input type="text" name="area" placeholder="Tampines, Bishan, Jurong..." /></label>
+          <label>
+            Request type
+            <select name="request">
+              <option>Get 2 quotes</option>
+              <option>Check if my quote is reasonable</option>
+            </select>
+          </label>
+          <label>
+            Problem
+            <textarea name="problem" placeholder="Example: System 3, master bedroom not cold, technician quoted S$180 gas top-up."></textarea>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consent" required />
+            <span>I agree that necessary job details may be shared with selected providers for quotation purposes. My contact number should only be shared after I agree to be contacted.</span>
+          </label>
+          <button type="submit">Prepare request</button>
+          <p class="note" data-form-message></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        AirconCheck.sg provides general guidance only. Final diagnosis, price, and repair scope should be
+        confirmed with the service provider. See the <a href="disclaimer.html">disclaimer</a>.
+      </p>
+    </footer>
+    <script src="assets/checker.js"></script>
+    <script src="assets/forms.js"></script>
+  </body>
+</html>
