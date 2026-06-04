@@ -384,6 +384,22 @@ footer p,
   grid-template-columns: minmax(0, 0.8fr) minmax(360px, 1fr);
 }
 
+.quote-steps {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+}
+
+.quote-steps p {
+  margin: 0;
+}
+
+.quote-steps strong {
+  color: var(--green-dark);
+}
+
 .quote-form {
   display: grid;
   gap: 12px;
