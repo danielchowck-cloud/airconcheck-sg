@@ -430,6 +430,10 @@ footer p,
   resize: vertical;
 }
 
+.hidden-field {
+  display: none;
+}
+
 .article-layout {
   display: grid;
   gap: 34px;
